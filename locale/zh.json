@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "真实浏览器接管",
+    "description": "接管带远程调试端口的 Chrome / Edge；agent 工具使用 realbrowser_* 前缀，旁边实时显示画面。"
+  }
+}

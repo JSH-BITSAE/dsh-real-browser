@@ -1,0 +1,7 @@
+- insert:
+    - id: real-browser
+      name: '@jsh-bitsae/dsh-real-browser'
+      config:
+        realBrowserEnabled: true
+        cdpEndpoint: http://127.0.0.1:9222
+        idleCloseDays: 3

@@ -1,0 +1,141 @@
+{
+  "name": "@jsh-bitsae/dsh-real-browser",
+  "description": "Real-browser takeover for DSH: CDP-attached Chrome/Edge with realbrowser_* agent tools, a live right-docked view, and screenshots attached to every tool result. Fork of @linxin666/dsh-client-ui-browser-view.",
+  "version": "0.1.0",
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.3.0-rc.4"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-store",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json && tsdown",
+    "prepare": "tsdown",
+    "watch": "tsdown --watch",
+    "test": "vitest run",
+    "typecheck": "tsgo --noEmit"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.3.0-rc.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-api-remotes": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-locale": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-store": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-layout": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-host-webserver": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-system-prompt": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-util-code-language": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-util-file-drag": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-util-workspace-path": "0.3.0-rc.4",
+    "@deepseek-ai/schemastery": "~3.20.1",
+    "@shikijs/langs": "^4.4.3",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^22.20.0",
+    "@types/react": "~19.3.2",
+    "@types/react-dom": "~19.3.0",
+    "@types/ws": "^8.5.13",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "anser": "^2.3.5",
+    "clsx": "2.1.1",
+    "diff": "^9.0.0",
+    "immer": "^10.1.1",
+    "jsdom": "29.1.1",
+    "katex": "^0.18.7",
+    "lightningcss": "^1.32.0",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "micromark-core-commonmark": "^2.0.3",
+    "micromark-extension-gfm": "^3.0.0",
+    "micromark-factory-space": "^2.0.1",
+    "micromark-util-character": "^2.1.1",
+    "micromark-util-classify-character": "^2.0.1",
+    "micromark-util-decode-string": "^2.0.1",
+    "micromark-util-sanitize-uri": "^2.0.1",
+    "micromark-util-symbol": "^2.0.1",
+    "micromark-util-types": "^2.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.4.3",
+    "simple-icons": "16.41.0",
+    "tsdown": "0.22.2",
+    "typescript": "~5.7.2",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^4.1.8",
+    "zustand": "~4.5.7"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "icon.svg",
+    "locale"
+  ],
+  "license": "BSD-3-Clause",
+  "author": "JSH-BITSAE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JSH-BITSAE/dsh-real-browser.git"
+  },
+  "homepage": "https://github.com/JSH-BITSAE/dsh-real-browser#readme",
+  "bugs": {
+    "url": "https://github.com/JSH-BITSAE/dsh-real-browser/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "browser-automation",
+    "cdp",
+    "chrome",
+    "edge"
+  ]
+}

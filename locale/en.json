@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Real browser takeover",
+    "description": "Take over a Chrome / Edge started with remote debugging. Agent tools use the realbrowser_* prefix and the page is shown live beside the chat."
+  }
+}
